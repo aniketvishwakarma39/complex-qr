@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QR Code Generator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+    color:#ffffff;
+}
+
+header{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:15px;
+    padding:18px;
+    background:rgba(0,0,0,0.5);
+    box-shadow:0 6px 20px rgba(0,0,0,0.6);
+}
+
+.logo{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#f9d423,#ffb347);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    color:#000;
+}
+
+header h1{
+    font-size:22px;
+    letter-spacing:1px;
+}
+
+.container{
+    max-width:900px;
+    margin:35px auto;
+    background:rgba(255,255,255,0.08);
+    padding:30px;
+    border-radius:14px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.55);
+    animation:fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#ffd200;
+}
+
+label{
+    display:block;
+    margin-top:14px;
+    font-size:14px;
+}
+
+input, textarea{
+    width:100%;
+    padding:11px;
+    margin-top:6px;
+    border-radius:6px;
+    border:none;
+    outline:none;
+}
+
+textarea{
+    resize:none;
+}
+
+.students{
+    margin-top:20px;
+}
+
+.student-row{
+    display:flex;
+    gap:12px;
+    margin-top:10px;
+}
+
+.student-row input{
+    flex:1;
+}
+
+button{
+    margin-top:25px;
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:8px;
+    background:linear-gradient(135deg,#f7971e,#ffd200);
+    color:#000;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.02);
+    box-shadow:0 10px 28px rgba(255,210,0,0.45);
+}
+
+.qr-box{
+    margin-top:35px;
+    text-align:center;
+    padding:25px;
+    border-radius:14px;
+    background:rgba(0,0,0,0.35);
+    box-shadow:0 0 25px rgba(255,210,0,0.25);
+}
+
+.qr-box img{
+    width:220px;
+    height:220px;
+    background:#ffffff;
+    padding:12px;
+    border-radius:12px;
+}
+
+.qr-box p{
+    margin-top:10px;
+    font-size:14px;
+    color:#ddd;
+}
+
+footer{
+    margin-top:50px;
+    text-align:center;
+    padding:15px;
+    background:rgba(0,0,0,0.45);
+    font-size:14px;
+}
+
+footer span{
+    color:#ffd200;
+    font-weight:bold;
+}
+
+@media(max-width:600px){
+    header h1{ font-size:16px; }
+    .student-row{ flex-direction:column; }
+    .qr-box img{ width:180px; height:180px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">JRU</div>
+    <h1>Jharkhand Rai University</h1>
+</header>
+
+<div class="container">
+    <h2>QR Code Based Plant Information System</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Batch Name</label>
+        <input type="text" name="batch" required>
+
+        <label>Group Name</label>
+        <input type="text" name="group" required>
+
+        <label>Plant Name</label>
+        <input type="text" name="plant" required>
+
+        <label>Plant Description (5 lines)</label>
+        <textarea name="description" rows="5" required></textarea>
+
+        <div class="students">
+            <h3>Students Details</h3>
+
+            {% for i in "123456789012345" %}
+            <div class="student-row">
+                <input name="student{{ forloop.counter }}" placeholder="Student {{ forloop.counter }} Name">
+                <input name="enroll{{ forloop.counter }}" placeholder="Enrollment Number">
+            </div>
+            {% endfor %}
+        </div>
+
+        <button type="submit">Generate QR Code</button>
+    </form>
+
+    {% if qr %}
+    <div class="qr-box">
+        <h3>Generated QR Code</h3>
+        <img src="data:image/png;base64,{{ qr }}">
+        <p>Scan to open details page</p>
+
+        <a href="{% url 'download_qr' pid %}">
+            <button type="button">Download QR Code</button>
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<footer>
+    Designed by <span>Nomads Smith</span>
+</footer>
+
+</body>
+</html>

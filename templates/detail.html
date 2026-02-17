@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Plant Details</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#141e30,#243b55);
+    color:#fff;
+}
+
+/* HEADER */
+header{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:15px;
+    padding:18px;
+    background:rgba(0,0,0,0.5);
+}
+
+.logo{
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#f7971e,#ffd200);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    color:#000;
+}
+
+header h1{ font-size:22px; }
+
+/* CARD */
+.card{
+    max-width:800px;
+    margin:40px auto;
+    background:rgba(255,255,255,0.08);
+    padding:30px;
+    border-radius:14px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.6);
+    animation:fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.card h2{
+    color:#ffd200;
+    margin-bottom:15px;
+}
+
+.section{
+    margin-top:20px;
+}
+
+.section h3{
+    color:#f9d423;
+    margin-bottom:8px;
+}
+
+ul{
+    padding-left:20px;
+}
+
+li{
+    margin-bottom:6px;
+}
+
+/* FOOTER */
+footer{
+    margin-top:50px;
+    text-align:center;
+    padding:15px;
+    background:rgba(0,0,0,0.45);
+}
+
+footer span{
+    color:#ffd200;
+    font-weight:bold;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+    header h1{ font-size:16px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">JRU</div>
+    <h1>Jharkhand Rai University</h1>
+</header>
+
+<div class="card">
+    <h2>{{ plant.plant_name }}</h2>
+
+    <p><b>Batch:</b> {{ plant.batch }}</p>
+    <p><b>Group:</b> {{ plant.group }}</p>
+
+    <div class="section">
+        <h3>Plant Description</h3>
+        <p>{{ plant.description }}</p>
+    </div>
+
+    <div class="section">
+        <h3>Students List</h3>
+        <ul>
+        {% for s in students %}
+            <li>{{ s }}</li>
+        {% endfor %}
+        </ul>
+    </div>
+</div>
+
+<footer>
+Designed by <span>Nomads Smith</span>
+</footer>
+
+</body>
+</html>
